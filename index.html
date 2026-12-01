@@ -116,7 +116,7 @@ function parse(){lines=[];const neat=(T.value.match(/^[A-Z#][^a-z\n]*:$/gm)||[])
  lines.forEach(l=>l.cast=parts(l.who).map(p=>alias[p]||p));
  lines.forEach((l,k)=>{l.i=k;l.act=/ACT (TWO|II|2)\b/i.test(l.scene)?'Act 2':'Act 1';l.sc=l.scene.replace(/^ACT [^·]+· /i,'').replace(/SCENE I$/,'SCENE 1').replace('SCENE','Scene')});
  refresh()}
-const parts=w=>w==='ALL'?BUILTIN_CAST:w.split(/\s+AND\s+|\s*[&,]\s*/).filter(Boolean);
+const parts=w=>w==='ALL'?BUILTIN_CAST:/^(?:ED|NATALIE\/ED)$/i.test(w.trim())?['Natalie']:w.split(/\s+AND\s+|\s*[&,]\s*/).filter(Boolean);
 function near(a,b){const k=x=>[...x].sort().join('');if(k(a)===k(b))return true;const[s,l]=a.length<b.length?[a,b]:[b,a];if(l.length-s.length>1)return false;let i=0;while(i<s.length&&s[i]===l[i])i++;return s.slice(i+(s.length===l.length))===l.slice(i+1)}
 function fix(l,change){fixes[l.key]={...fixes[l.key],...change};Object.assign(l,change);try{localStorage.setItem('fixes',JSON.stringify(fixes))}catch(e){}}
 
