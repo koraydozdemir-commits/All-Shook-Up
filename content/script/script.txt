@@ -71,6 +71,7 @@ END SONG
 CHAD: Hi, folks. So, where am I?
 SYLVIA: Never mind, where are you? Who are you?
 CHAD: Ma'am, the name is Chad. And I'm just a rovin' roustabout with a song in his soul and a love for the ladies.
+
 [ A WOMAN faints. ]
 CHAD: Happens a lot, she'll be fine. Anyway, while I was rovin', my bike started makin' this jiggily-wiggily sound. Not good. I need a mechanic.
 JIM: My daughter's a great mechanic.
@@ -217,10 +218,18 @@ END SONG
 [SONG #6A C'mon Everybody Playoff. All, except CHAD, collapse in exhaustion. NATALIE exits into the garage, followed by CHAD. TOWNSPEOPLE begin to dance off.]
 TOWNSPEOPLE: Love-a my baby!
 TOWNSPEOPLE: Love-a my baby!
+SONG: #6A C'mon Everybody Playoff
+TOWNSPEOPLE: Love-a my baby!
+TOWNSPEOPLE: Love-a my baby!
+END SONG
+
 [MATILDA enters, followed by EARL and DEAN.]
 MATILDA: Hey! Hey! Hey!
+
 [The dancing comes to an abrupt halt.]
+
 MATILDA: Hello, citizens. My gosh, there was just a whole lotta shakin' going on. Well, as your mayor and the moral compass for this town, let me just say — you're all going to hell. Ha, ha, ha. Have a good day, citizens.
+
 [TOWNSPEOPLE exit sheepishly.]
 [SONG #6B Scene Change. MATILDA and EARL exit as LORRAINE steps forward.]
 LORRAINE: Hey — you dropped your glove.
