@@ -255,7 +255,7 @@ const scanDb=()=>new Promise((resolve,reject)=>{const req=indexedDB.open('lineLe
 async function saveScan(bytes,name){const db=await scanDb();await new Promise((resolve,reject)=>{const tx=db.transaction('files','readwrite');tx.objectStore('files').put({bytes,name},'original');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close()}
 async function getSavedScan(){const db=await scanDb();const value=await new Promise((resolve,reject)=>{const req=db.transaction('files').objectStore('files').get('original');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});db.close();return value}
 async function openScan(bytes,name){
- scanDocument=await pdfjsLib.getDocument({data:new Uint8Array(bytes)}).promise;
+ scanDocument=await pdfjsLib.getDocument({data:new Uint8Array(bytes.slice(0))}).promise;
  scanPageNumber=1;$('scanViewer').hidden=false;
  $('scanStatus').textContent='Original scan loaded · '+scanDocument.numPages+' pages. Saved on this device. The photographed pages are shown as-is; this does not alter your rehearsal text.';
  await showScanPage();
