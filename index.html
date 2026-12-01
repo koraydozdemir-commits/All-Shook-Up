@@ -38,6 +38,9 @@ audio{width:100%;margin-top:8px}
 <div id="player" hidden><div class="wrap"></div></div>
 <nav></nav><script src="tesseract.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script>
 const $=i=>document.getElementById(i),T=$('text');
+const BUILTIN_CAST=['Chad','Dean','Earl','Dennis','Jim','Natalie','Henrietta','Sylvia','Matilda','Lorraine','Sandra'];
+const BUILTIN_SONGS=[{"title":"Overture","act":"Act I","src":"content/audio/act-1/01-overture.mp3"},{"title":"Roustabout","act":"Act I","src":"content/audio/act-1/02-roustabout.mp3"},{"title":"That's All Right","act":"Act I","src":"content/audio/act-1/03-thats-all-right.mp3"},{"title":"Teddy Bear / Hound Dog Medley","act":"Act I","src":"content/audio/act-1/04-teddy-bear-hound-dog-medley.mp3"},{"title":"One Night with You","act":"Act I","src":"content/audio/act-1/05-one-night-with-you.mp3"},{"title":"Love Me Tender","act":"Act I","src":"content/audio/act-1/06-love-me-tender.mp3"},{"title":"Let Yourself Go","act":"Act I","src":"content/audio/act-1/07-let-yourself-go.mp3"},{"title":"You're the Devil in Disguise","act":"Act I","src":"content/audio/act-1/08-youre-the-devil-in-disguise.mp3"},{"title":"Teddy Bear Dance Orchestra","act":"Act I","src":"content/audio/act-1/09-teddy-bear-dance-orchestra.mp3"},{"title":"Burning Love","act":"Act II","src":"content/audio/act-2/01-burning-love.mp3"},{"title":"C'mon Everybody (Encore)","act":"Act II","src":"content/audio/act-2/02-cmon-everybody-encore.mp3"},{"title":"Fools Fall in Love","act":"Act II","src":"content/audio/act-2/03-fools-fall-in-love.mp3"},{"title":"Can't Help Falling in Love","act":"Extras","src":"content/audio/extras/cant-help-falling-in-love.mp3"},{"title":"Can't Help Falling in Love (Reprise)","act":"Extras","src":"content/audio/extras/cant-help-falling-in-love-reprise.mp3"}];
+
 try{T.value=localStorage.getItem('script')||''}catch(e){}
 const save=()=>{try{localStorage.setItem('script',T.value)}catch(e){}};
 let worker,queue=Promise.resolve(),pages=0;
@@ -179,19 +182,34 @@ function move(l,change){fix(l,change)}
 const db=()=>new Promise((ok,no)=>{const r=indexedDB.open('linelearner',1);r.onupgradeneeded=()=>r.result.createObjectStore('tracks');r.onsuccess=()=>ok(r.result);r.onerror=no});
 async function track(name,file){const d=await db();return new Promise((ok,no)=>{const s=d.transaction('tracks',file?'readwrite':'readonly').objectStore('tracks'),r=file?s.put(file,name):s.get(name);r.onsuccess=()=>ok(r.result);r.onerror=no})}
 let openSong='';
-function songs(){const V=$('v-songs');V.replaceChildren();if(!lines.length)return V.append(empty());
- const all=lines.filter(l=>l.song),names=uniq(all.map(songName));
- V.append(box('card',who(),select('Song',[['','All songs'],...names.map(n=>[n,n])],openSong,v=>{openSong=v;render()})));
- for(const n of openSong?[openSong]:names){const list=all.filter(l=>songName(l)===n),my=list.filter(l=>l.cast.includes(cfg.me));
-  if(!openSong){const b=btn('',()=>{openSong=n;render();scrollTo(0,0)},'item');b.append(el('strong','♪ '+n),el('br'),el('small',list[0].act+' · '+list[0].sc+(my.length?' · you sing '+my.length:'')));V.append(b);continue}
-  const player=box(''),input=el('input');input.type='file';input.accept='audio/*';const label=el('label','Add a backing track','file');label.append(input);
-  const load=f=>{if(!f)return;const a=el('audio');a.controls=true;a.src=URL.createObjectURL(f);player.replaceChildren(a,chips([[false,'Play once'],[true,'Loop']],false,()=>{}),select('Speed',[[0.75,'Slower'],[0.9,'A bit slower'],[1,'Normal']],1,v=>a.playbackRate=+v));
-   const[once,loop]=player.querySelectorAll('.chip');once.onclick=()=>{a.loop=false;once.classList.add('on');loop.classList.remove('on')};loop.onclick=()=>{a.loop=true;loop.classList.add('on');once.classList.remove('on')}};
-  input.onchange=()=>{const f=input.files[0];if(!f)return;load(f);track(n,f).catch(()=>player.append(el('small','This browser could not save the track.')))};
-  track(n).then(load).catch(()=>{});
-  const words=box('card script');for(const l of list){const d=box(l.cast.includes(cfg.me)?'you':'',el('span',l.who,'who'),el('div',l.say,'line'));words.append(d)}
-  const b=btn(my.length?'Practise my part':'No part for you here',()=>begin(my),'p wide');b.disabled=!my.length;
-  V.append(btn('‹ All songs',()=>{openSong='';render()}),el('h2','♪ '+n),box('card',label,player,b),words)}}
+function songs(){
+ const V=$('v-songs');V.replaceChildren();
+ const chosen=BUILTIN_SONGS.find(s=>s.title===openSong);
+ if(!openSong){
+  V.append(box('card',who(),el('p','The show soundtrack is ready. Choose a track to play it.','m')));
+  for(const act of ['Act I','Act II','Extras']){
+   V.append(el('h2',act));
+   for(const s of BUILTIN_SONGS.filter(x=>x.act===act)){
+    const b=btn('',()=>{openSong=s.title;render();scrollTo(0,0)},'item');
+    b.append(el('strong','♪ '+s.title),el('br'),el('small','Play backing track'));
+    V.append(b);
+   }
+  }
+  return;
+ }
+ const back=btn('‹ All songs',()=>{openSong='';render()});
+ const player=el('audio');player.controls=true;player.preload='none';player.src=chosen.src;
+ const speed=select('Playback speed',[[0.7,'0.7×'],[0.85,'0.85×'],[1,'Normal'],[1.15,'1.15×']],1,v=>player.playbackRate=+v);
+ const loop=el('input');loop.type='checkbox';loop.onchange=()=>player.loop=loop.checked;
+ const loopRow=box('row',loop,el('label','Loop track'));
+ V.append(back,el('h2','♪ '+chosen.title),box('card',player,speed,loopRow));
+ const matches=lines.filter(l=>l.song&&songName(l).toLowerCase().includes(chosen.title.toLowerCase()));
+ if(matches.length){
+  const words=box('card','script');for(const l of matches)words.append(box(l.cast.includes(cfg.me)?'you':'',el('span',l.who,'who'),el('div',l.say,'line')));
+  V.append(words);
+ }else V.append(box('card',el('small','Script lyrics and line practice will appear here when the formatted script is connected.')));
+}
+
 function reader(){const sel=$('browse'),scenes=uniq(lines.map(l=>l.act+' · '+l.sc)),old=sel.value;sel.replaceChildren(...scenes.map(s=>new Option(s,s)));if(scenes.includes(old))sel.value=old;
  const q=$('search').value.trim().toLowerCase(),R=$('reader');R.replaceChildren();sel.parentElement.hidden=!!q;
  const list=lines.filter(l=>q?(l.who+' '+l.say).toLowerCase().includes(q):l.act+' · '+l.sc===sel.value).slice(0,300);
