@@ -1,7 +1,7 @@
 {
   "title": "All Shook Up",
   "sourcePages": 139,
-  "transcriptionStatus": "OCR draft; not proofread",
+  "transcriptionStatus": "Partially verified: Act I Scene 3 (source pages 11–20) checked against the supplied scan; remaining pages are unproofread OCR draft.",
   "cast": [
     "Chad",
     "Dean",
@@ -253,272 +253,461 @@
     {
       "page": 11,
       "act": "Act I",
-      "scene": "Scene 1",
+      "scene": "Scene 3",
       "speaker": "Chad",
-      "song": "Just Die",
-      "text": "a'M JUST, A ROUSTABOUT =, ‘NO JOBSCAN;HOLD ME:DOWN” = r -® KNOCK AROUND GUY-UY-UY !é THERE\"S!A LOTTA SPACE BENEATH THAT S98 TILL I FIND MY PLACE THERE'S NO DOUB’ -T'LL BE A ROVIN' ROUSTABOUT Hi, folks. So, where am I?",
-      "ocrReview": true
+      "song": "Roustabout",
+      "text": "[Optional song cue: Roustabout]",
+      "ocrReview": false
     },
     {
       "page": 11,
       "act": "Act I",
-      "scene": "Scene 1",
+      "scene": "Scene 3",
+      "speaker": "Chad",
+      "song": "",
+      "text": "Hi, folks. So, where am I?",
+      "ocrReview": false
+    },
+    {
+      "page": 11,
+      "act": "Act I",
+      "scene": "Scene 3",
       "speaker": "Sylvia",
-      "song": "Just Die",
+      "song": "",
       "text": "Never mind, where are you? Who are you?",
-      "ocrReview": true
+      "ocrReview": false
     },
     {
       "page": 11,
       "act": "Act I",
-      "scene": "Scene 1",
+      "scene": "Scene 3",
       "speaker": "Chad",
-      "song": "Just Die",
-      "text": "Ma’am, the name is’ Chad. Andettwejyuse~a- oo with a song in his soul anda: love for the”",
-      "ocrReview": true
+      "song": "",
+      "text": "Ma'am, the name is Chad. And I'm just a rovin' roustabout with a song in his soul and a love for the ladies.",
+      "ocrReview": false
     },
     {
       "page": 11,
       "act": "Act I",
-      "scene": "Scene 1",
+      "scene": "Scene 3",
+      "speaker": "Chad",
+      "song": "",
+      "text": "Happens a lot, she'll be fine. Anyway, while I was rovin', my bike started makin' this jiggily-wiggily sound. Not good. I need a mechanic.",
+      "ocrReview": false
+    },
+    {
+      "page": 11,
+      "act": "Act I",
+      "scene": "Scene 3",
       "speaker": "Jim",
-      "song": "Just Die",
-      "text": "My daughter's a great Mechanic, — Her name's Natalie, TORRAINE Natalie DENNIS bs",
-      "ocrReview": true
+      "song": "",
+      "text": "My daughter's a great mechanic.",
+      "ocrReview": false
+    },
+    {
+      "page": 11,
+      "act": "Act I",
+      "scene": "Scene 3",
+      "speaker": "Lorraine",
+      "song": "",
+      "text": "Her name's Natalie.",
+      "ocrReview": false
+    },
+    {
+      "page": 11,
+      "act": "Act I",
+      "scene": "Scene 3",
+      "speaker": "Dennis",
+      "song": "",
+      "text": "Natalie —",
+      "ocrReview": false
     },
     {
       "page": 12,
       "act": "Act I",
-      "scene": "Scene 1",
+      "scene": "Scene 3",
       "speaker": "Chad",
-      "song": "Just Die",
-      "text": "ES wows eases reiting sec). kin’ guy needs a mechanic: es ow ate ; eee o!",
-      "ocrReview": true
+      "song": "",
+      "text": "Wow, a female mechanic!",
+      "ocrReview": false
     },
     {
       "page": 12,
       "act": "Act I",
-      "scene": "Scene 1",
-      "speaker": "Natalie",
-      "song": "Just Die",
-      "text": "chap & Rea ane youy : Con SeOtTe and LicutS svopEnsy surep cap ga LESH on nang SoOOeM freezal excepe waranty, ° i",
-      "ocrReview": true
+      "scene": "Scene 3",
+      "speaker": "Lorraine",
+      "song": "",
+      "text": "Hey Natalie, some great-lookin' guy needs a mechanic!",
+      "ocrReview": false
     },
     {
       "page": 12,
       "act": "Act I",
-      "scene": "Scene 1",
+      "scene": "Scene 3",
+      "speaker": "Dennis",
+      "song": "",
+      "text": "Uh, excuse me, sir, my name's Dennis, hi, how are ya. Anyway, you'd be doing me a big favor if you didn't spend a lot of time with Natalie.",
+      "ocrReview": false
+    },
+    {
+      "page": 12,
+      "act": "Act I",
+      "scene": "Scene 3",
+      "speaker": "Chad",
+      "song": "",
+      "text": "Why's that?",
+      "ocrReview": false
+    },
+    {
+      "page": 12,
+      "act": "Act I",
+      "scene": "Scene 3",
       "speaker": "Natalie",
-      "song": "Just Die",
-      "text": "PM MIGHT ween you, 7 IS WHar I'm Now PRAYING For! pou a ANGS ‘THar yeh COULD PLAN MOULD MAKE thy Date? COME: TRUE: y (MUSIC stops and Ligurs SHIET Back, Nees ay RAKES Raya this Siginy Pr there's noe g ye atels Tear fil WOR B wing",
-      "ocrReview": true
+      "song": "",
+      "text": "What're you shoutin' 'bout, Lorraine? I was under a Chevy...",
+      "ocrReview": false
+    },
+    {
+      "page": 12,
+      "act": "Act I",
+      "scene": "Scene 3",
+      "speaker": "Chad",
+      "song": "",
+      "text": "Hi there, I'm Chad, and I need you.",
+      "ocrReview": false
+    },
+    {
+      "page": 12,
+      "act": "Act I",
+      "scene": "Scene 3",
+      "speaker": "Natalie",
+      "song": "One Night with You",
+      "text": "[Optional song cue: One Night with You]",
+      "ocrReview": false
+    },
+    {
+      "page": 12,
+      "act": "Act I",
+      "scene": "Scene 3",
+      "speaker": "Chad",
+      "song": "",
+      "text": "You see, my bike's makin' this jiggily-wiggily sound.",
+      "ocrReview": false
+    },
+    {
+      "page": 12,
+      "act": "Act I",
+      "scene": "Scene 3",
+      "speaker": "Natalie",
+      "song": "",
+      "text": "Oh, there's not a motorcycle I can't fix!",
+      "ocrReview": false
     },
     {
       "page": 13,
       "act": "Act I",
-      "scene": "Scene 1",
+      "scene": "Scene 3",
       "speaker": "Chad",
-      "song": "Just Die",
-      "text": "eWeddychow cand thank ya? r S Sh ACK t a ij",
-      "ocrReview": true
+      "song": "",
+      "text": "Well, how can I thank ya?",
+      "ocrReview": false
     },
     {
-      "page": 16,
+      "page": 13,
       "act": "Act I",
-      "scene": "Scene 1",
-      "speaker": "Chad",
-      "song": "C'Won Everybody",
-      "text": "AND SHAR YOUR \"PYNGERY HOW. SIMON EVENTOS aS CLAP YOUR HANDS REAL, vee SNOW EVERYBODY TAKE A REAL DEEP BREATII AN! REPEAT/AFTER ME = T° LOVE=AsMY\" BABY - tio LOVE-A MY BABY! VAS ure. oa <A : a “1 LOVE-a MYoRABY? ee cy LOVE-A My BABY! he",
-      "ocrReview": true
+      "scene": "Scene 3",
+      "speaker": "Natalie",
+      "song": "One Night with You",
+      "text": "[Optional song cue: One Night with You continues]",
+      "ocrReview": false
     },
     {
-      "page": 16,
+      "page": 13,
       "act": "Act I",
-      "scene": "Scene 1",
+      "scene": "Scene 3",
       "speaker": "Chad",
-      "song": "C'Won Everybody",
-      "text": ". HEY HEY !OHEYI AND MY” BABY LOVESME 1%",
-      "ocrReview": true
+      "song": "",
+      "text": "Oh, you don't have to thank me. Hey, you're wearin' blue suede shoes!",
+      "ocrReview": false
     },
     {
-      "page": 16,
+      "page": 13,
       "act": "Act I",
-      "scene": "Scene 1",
+      "scene": "Scene 3",
       "speaker": "All",
-      "song": "C'Won Everybody",
-      "text": "a MY BABY LOVES ME j C'MON EVERYBODY “AND WHISTLE A TUNE R1GH C*MONVEVERYBODY~-aNp STOMP YOUR FEET REE SC MONSEVERYBODY TAKE a REAL. DEEP ~ BRE, REPEAT AFTER Mey LOVE=A MY BaBy..",
-      "ocrReview": true
+      "song": "",
+      "text": "Whoa!",
+      "ocrReview": false
     },
     {
-      "page": 16,
+      "page": 13,
       "act": "Act I",
-      "scene": "Scene 1",
-      "speaker": "All",
-      "song": "C'Won Everybody",
-      "text": "LOVE-A MY BaBy!",
-      "ocrReview": true
-    },
-    {
-      "page": 16,
-      "act": "Act I",
-      "scene": "Scene 1",
+      "scene": "Scene 3",
       "speaker": "Chad",
-      "song": "C'Won Everybody",
-      "text": "‘ TVLOVE-A My BABy!",
-      "ocrReview": true
+      "song": "",
+      "text": "Nobody step on 'em!",
+      "ocrReview": false
     },
     {
-      "page": 16,
+      "page": 13,
       "act": "Act I",
-      "scene": "Scene 1",
-      "speaker": "All",
-      "song": "C'Won Everybody",
-      "text": "LOVE-A My Bapy!",
-      "ocrReview": true
+      "scene": "Scene 3",
+      "speaker": "Natalie",
+      "song": "",
+      "text": "Oh, Dennis — look at him! Couldn't you die?",
+      "ocrReview": false
     },
     {
-      "page": 16,
+      "page": 13,
       "act": "Act I",
-      "scene": "Scene 1",
+      "scene": "Scene 3",
+      "speaker": "Dennis",
+      "song": "",
+      "text": "Not really. And girls like you don't fall for guys like him.",
+      "ocrReview": false
+    },
+    {
+      "page": 13,
+      "act": "Act I",
+      "scene": "Scene 3",
+      "speaker": "Natalie",
+      "song": "",
+      "text": "You're right —",
+      "ocrReview": false
+    },
+    {
+      "page": 13,
+      "act": "Act I",
+      "scene": "Scene 3",
+      "speaker": "Natalie",
+      "song": "One Night with You",
+      "text": "[Optional song cue: One Night with You continues]",
+      "ocrReview": false
+    },
+    {
+      "page": 14,
+      "act": "Act I",
+      "scene": "Scene 3",
       "speaker": "Chad",
-      "song": "C'Won Everybody",
-      "text": "E @ ‘ HEY! Hey) HEY! anp MY BABY LOVES ME!",
-      "ocrReview": true
+      "song": "",
+      "text": "Hold on! Is that a juke on your porch? Mind if I turn it on?",
+      "ocrReview": false
     },
     {
-      "page": 16,
+      "page": 14,
       "act": "Act I",
-      "scene": "Scene 1",
-      "speaker": "All",
-      "song": "C'Won Everybody",
-      "text": "MY BABY Loves mg F",
-      "ocrReview": true
+      "scene": "Scene 3",
+      "speaker": "Sylvia",
+      "song": "",
+      "text": "Roustabout, that old thing hasn't worked in years.",
+      "ocrReview": false
     },
     {
-      "page": 16,
+      "page": 14,
       "act": "Act I",
-      "scene": "Scene 1",
+      "scene": "Scene 3",
       "speaker": "Chad",
-      "song": "C'Won Everybody",
-      "text": "NELLOTHERE ALN) 7 NOTHING J if “MUSTO LTKE BRAHMS, BEETHO ff oN j THEATRICA TRWigg« ‘ORLDWipE",
-      "ocrReview": true
+      "song": "",
+      "text": "A jukebox not workin'? Folks, I've seen this before — broken-down jukes, broken-down people. (Looks at Sylvia.) Unhappy women. Looks like I got here just in time.",
+      "ocrReview": false
     },
     {
-      "page": 17,
+      "page": 14,
       "act": "Act I",
-      "scene": "Scene 1",
+      "scene": "Scene 3",
+      "speaker": "Dennis",
+      "song": "",
+      "text": "Just in time for what?",
+      "ocrReview": false
+    },
+    {
+      "page": 14,
+      "act": "Act I",
+      "scene": "Scene 3",
       "speaker": "Chad",
-      "song": "C'Won Everybody",
-      "text": "I LOVE-A MY BABYT \\",
-      "ocrReview": true
+      "song": "",
+      "text": "Time to make you people live a little. Ain't like there's a law against it!",
+      "ocrReview": false
     },
     {
-      "page": 17,
+      "page": 14,
       "act": "Act I",
-      "scene": "Scene 1",
-      "speaker": "All",
-      "song": "C'Won Everybody",
-      "text": "LOVE-A MY BABY! a",
-      "ocrReview": true
+      "scene": "Scene 3",
+      "speaker": "Natalie",
+      "song": "",
+      "text": "Actually, in this town there is.",
+      "ocrReview": false
     },
     {
-      "page": 17,
+      "page": 14,
       "act": "Act I",
-      "scene": "Scene 1",
+      "scene": "Scene 3",
+      "speaker": "Jim",
+      "song": "",
+      "text": "Our mayor, she recently passed the Mamie Eisenhower Decency Act.",
+      "ocrReview": false
+    },
+    {
+      "page": 14,
+      "act": "Act I",
+      "scene": "Scene 3",
       "speaker": "Chad",
-      "song": "C'Won Everybody",
-      "text": "© REY) HEY. HEY AND MY BABY.LOVES Mig",
-      "ocrReview": true
+      "song": "",
+      "text": "The what?",
+      "ocrReview": false
     },
     {
-      "page": 18,
+      "page": 14,
       "act": "Act I",
-      "scene": "Scene 1",
-      "speaker": "Chorus",
-      "song": "C'Won Everybody",
-      "text": "HEY! cs",
-      "ocrReview": true
+      "scene": "Scene 3",
+      "speaker": "Jim",
+      "song": "",
+      "text": "No public necking —",
+      "ocrReview": false
     },
     {
-      "page": 18,
+      "page": 14,
       "act": "Act I",
-      "scene": "Scene 1",
+      "scene": "Scene 3",
+      "speaker": "Sylvia",
+      "song": "",
+      "text": "No tight pants —",
+      "ocrReview": false
+    },
+    {
+      "page": 14,
+      "act": "Act I",
+      "scene": "Scene 3",
+      "speaker": "Lorraine",
+      "song": "",
+      "text": "No loud music!",
+      "ocrReview": false
+    },
+    {
+      "page": 14,
+      "act": "Act I",
+      "scene": "Scene 3",
       "speaker": "Chad",
-      "song": "C'Won Everybody",
-      "text": "g CHORUS F",
-      "ocrReview": true
+      "song": "",
+      "text": "Well, I'm gonna have to do something about this.",
+      "ocrReview": false
     },
     {
-      "page": 18,
+      "page": 15,
       "act": "Act I",
-      "scene": "Scene 1",
+      "scene": "Scene 3",
+      "speaker": "Natalie",
+      "song": "",
+      "text": "Oh, Chad, you're the greatest!",
+      "ocrReview": false
+    },
+    {
+      "page": 15,
+      "act": "Act I",
+      "scene": "Scene 3",
+      "speaker": "Dennis",
+      "song": "",
+      "text": "That's it! Hey, Mr. Roustabout, I got a bone to pick with you! I think you're full of bunk! That's right! Bunk. Mister song in your soul? Ha! Face it. You're nothing but a big, good-lookin' juvenile delinquent! You're going to kill me now, aren't you?",
+      "ocrReview": false
+    },
+    {
+      "page": 15,
+      "act": "Act I",
+      "scene": "Scene 3",
       "speaker": "Chad",
-      "song": "C'Won Everybody",
-      "text": "anpoMy BABY poves ~ ae",
-      "ocrReview": true
+      "song": "",
+      "text": "No, I'm just happy you're showin' signs of life. Now listen up everybody! You see the spirit in this funny-lookin' little man? Well, you all gotta get that same spirit! No public necking? Then what's the point of living?",
+      "ocrReview": false
     },
     {
-      "page": 18,
+      "page": 15,
       "act": "Act I",
-      "scene": "Scene 1",
-      "speaker": "Chorus",
-      "song": "C'Won Everybody",
-      "text": "yEAH! oy! HEY! YEAH! my BABY - HEY! HEY: i CHAD q HeATRICAL",
-      "ocrReview": true
+      "scene": "Scene 3",
+      "speaker": "Female Townsperson",
+      "song": "",
+      "text": "I like to neck!",
+      "ocrReview": false
     },
     {
-      "page": 19,
+      "page": 15,
       "act": "Act I",
-      "scene": "Scene 1",
+      "scene": "Scene 3",
       "speaker": "Chad",
-      "song": "C'Won Everybody",
-      "text": "CHORU! HEY! HEY!",
-      "ocrReview": true
+      "song": "C'mon Everybody",
+      "text": "[Optional song cue: C'mon Everybody]",
+      "ocrReview": false
     },
     {
-      "page": 19,
+      "page": 15,
       "act": "Act I",
-      "scene": "Scene 1",
+      "scene": "Scene 3",
+      "speaker": "Natalie",
+      "song": "",
+      "text": "Sorry.",
+      "ocrReview": false
+    },
+    {
+      "page": 15,
+      "act": "Act I",
+      "scene": "Scene 3",
       "speaker": "Chad",
-      "song": "C'Won Everybody",
-      "text": "\"AND MY BABY Loves My",
-      "ocrReview": true
+      "song": "",
+      "text": "I said:",
+      "ocrReview": false
     },
     {
-      "page": 19,
+      "page": 15,
       "act": "Act I",
-      "scene": "Scene 1",
-      "speaker": "All",
-      "song": "C'Won Everybody",
-      "text": "LOVE-A My BABY!",
-      "ocrReview": true
+      "scene": "Scene 3",
+      "speaker": "Chad",
+      "song": "C'mon Everybody",
+      "text": "[Optional song cue: C'mon Everybody resumes]",
+      "ocrReview": false
     },
     {
-      "page": 19,
+      "page": 15,
       "act": "Act I",
-      "scene": "Scene 1",
-      "speaker": "All",
-      "song": "C'Won Everybody",
-      "text": "LOVE-A MY BABY!",
-      "ocrReview": true
+      "scene": "Scene 3",
+      "speaker": "Dennis",
+      "song": "",
+      "text": "Sorry.",
+      "ocrReview": false
     },
     {
-      "page": 19,
+      "page": 15,
       "act": "Act I",
-      "scene": "Scene 1",
-      "speaker": "Chorus",
-      "song": "C'Won Everybody",
-      "text": "we CHAD HEY! CHORU: HEY! ALL AND MY Bapy Loves MEN - OH Yeay OH Yea OH YEAR TRWisac Rich WORE Wing",
-      "ocrReview": true
+      "scene": "Scene 3",
+      "speaker": "Chad",
+      "song": "C'mon Everybody",
+      "text": "[Optional song cue: C'mon Everybody continues]",
+      "ocrReview": false
     },
     {
       "page": 20,
       "act": "Act I",
-      "scene": "Scene 1",
+      "scene": "Scene 3",
+      "speaker": "Matilda",
+      "song": "",
+      "text": "Hey! Hey! Hey!",
+      "ocrReview": false
+    },
+    {
+      "page": 20,
+      "act": "Act I",
+      "scene": "Scene 3",
+      "speaker": "Matilda",
+      "song": "",
+      "text": "Hello citizens. My gosh, there was just a whole lotta shakin' going on. Well, as your mayor and the moral compass for this town, let me just say — you're all going to hell. Ha, ha, ha. Have a good day, citizens.",
+      "ocrReview": false
+    },
+    {
+      "page": 20,
+      "act": "Act I",
+      "scene": "Scene 3",
       "speaker": "Lorraine",
-      "song": "C'Won Everybody",
-      "text": "Hey - you dropped your glove.",
-      "ocrReview": true
+      "song": "",
+      "text": "Hey — you dropped your glove.",
+      "ocrReview": false
     },
     {
       "page": 21,
