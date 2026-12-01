@@ -1,7 +1,7 @@
 {
   "title": "All Shook Up",
   "sourcePages": 139,
-  "transcriptionStatus": "Verified transcription: Act I Scene 3 (source pages 11–20) manually checked against the supplied scan, including dialogue and song sections. All other pages remain unproofread OCR draft.",
+  "transcriptionStatus": "Verified transcription: Act I Scene 3 (source pages 11–20) manually checked against the supplied scan, including dialogue, song lyrics and the C'mon Everybody playoff. All other pages remain unproofread OCR draft.",
   "cast": [
     "Chad",
     "Dean",
@@ -4148,7 +4148,7 @@
       "ocrReview": false
     },
     {
-      "page": 19,
+      "page": 18,
       "act": "Act I",
       "scene": "Scene 3",
       "speaker": "CHAD",
@@ -4157,7 +4157,7 @@
       "ocrReview": false
     },
     {
-      "page": 19,
+      "page": 18,
       "act": "Act I",
       "scene": "Scene 3",
       "speaker": "ALL",
@@ -4166,7 +4166,7 @@
       "ocrReview": false
     },
     {
-      "page": 19,
+      "page": 18,
       "act": "Act I",
       "scene": "Scene 3",
       "speaker": "CHAD",
@@ -4175,7 +4175,7 @@
       "ocrReview": false
     },
     {
-      "page": 19,
+      "page": 18,
       "act": "Act I",
       "scene": "Scene 3",
       "speaker": "ALL",
@@ -4184,7 +4184,7 @@
       "ocrReview": false
     },
     {
-      "page": 19,
+      "page": 18,
       "act": "Act I",
       "scene": "Scene 3",
       "speaker": "CHAD",
@@ -4193,7 +4193,7 @@
       "ocrReview": false
     },
     {
-      "page": 19,
+      "page": 18,
       "act": "Act I",
       "scene": "Scene 3",
       "speaker": "ALL",
@@ -4202,7 +4202,7 @@
       "ocrReview": false
     },
     {
-      "page": 19,
+      "page": 18,
       "act": "Act I",
       "scene": "Scene 3",
       "speaker": "CHAD",
@@ -4211,7 +4211,7 @@
       "ocrReview": false
     },
     {
-      "page": 19,
+      "page": 18,
       "act": "Act I",
       "scene": "Scene 3",
       "speaker": "ALL",
@@ -4220,7 +4220,7 @@
       "ocrReview": false
     },
     {
-      "page": 19,
+      "page": 18,
       "act": "Act I",
       "scene": "Scene 3",
       "speaker": "CHAD",
@@ -4229,7 +4229,7 @@
       "ocrReview": false
     },
     {
-      "page": 19,
+      "page": 18,
       "act": "Act I",
       "scene": "Scene 3",
       "speaker": "ALL",
@@ -4256,7 +4256,7 @@
       "ocrReview": false
     },
     {
-      "page": 19,
+      "page": 18,
       "act": "Act I",
       "scene": "Scene 3",
       "speaker": "CHAD",
@@ -4265,7 +4265,7 @@
       "ocrReview": false
     },
     {
-      "page": 19,
+      "page": 18,
       "act": "Act I",
       "scene": "Scene 3",
       "speaker": "ALL",
@@ -4274,7 +4274,7 @@
       "ocrReview": false
     },
     {
-      "page": 19,
+      "page": 18,
       "act": "Act I",
       "scene": "Scene 3",
       "speaker": "CHAD",
@@ -4283,7 +4283,7 @@
       "ocrReview": false
     },
     {
-      "page": 19,
+      "page": 18,
       "act": "Act I",
       "scene": "Scene 3",
       "speaker": "ALL",
@@ -4292,7 +4292,7 @@
       "ocrReview": false
     },
     {
-      "page": 19,
+      "page": 18,
       "act": "Act I",
       "scene": "Scene 3",
       "speaker": "CHAD",
@@ -4301,7 +4301,7 @@
       "ocrReview": false
     },
     {
-      "page": 19,
+      "page": 18,
       "act": "Act I",
       "scene": "Scene 3",
       "speaker": "ALL",
@@ -4310,7 +4310,7 @@
       "ocrReview": false
     },
     {
-      "page": 19,
+      "page": 18,
       "act": "Act I",
       "scene": "Scene 3",
       "speaker": "CHAD",
@@ -4319,7 +4319,7 @@
       "ocrReview": false
     },
     {
-      "page": 19,
+      "page": 18,
       "act": "Act I",
       "scene": "Scene 3",
       "speaker": "ALL",
@@ -4328,7 +4328,7 @@
       "ocrReview": false
     },
     {
-      "page": 19,
+      "page": 18,
       "act": "Act I",
       "scene": "Scene 3",
       "speaker": "CHAD",
@@ -4337,7 +4337,7 @@
       "ocrReview": false
     },
     {
-      "page": 19,
+      "page": 18,
       "act": "Act I",
       "scene": "Scene 3",
       "speaker": "ALL",
@@ -4346,7 +4346,7 @@
       "ocrReview": false
     },
     {
-      "page": 19,
+      "page": 18,
       "act": "Act I",
       "scene": "Scene 3",
       "speaker": "ALL",
@@ -4369,6 +4369,24 @@
       "scene": "Scene 3",
       "speaker": "TOWNSPEOPLE",
       "song": "",
+      "text": "Love-a my baby!",
+      "ocrReview": false
+    },
+    {
+      "page": 20,
+      "act": "Act I",
+      "scene": "Scene 3",
+      "speaker": "TOWNSPEOPLE",
+      "song": "#6A C'mon Everybody Playoff",
+      "text": "Love-a my baby!",
+      "ocrReview": false
+    },
+    {
+      "page": 20,
+      "act": "Act I",
+      "scene": "Scene 3",
+      "speaker": "TOWNSPEOPLE",
+      "song": "#6A C'mon Everybody Playoff",
       "text": "Love-a my baby!",
       "ocrReview": false
     },
