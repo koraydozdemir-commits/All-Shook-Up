@@ -251,17 +251,23 @@ async function showScanPage(){
  $('scanPageLabel').textContent='Page '+scanPageNumber+' of '+scanDocument.numPages;
  $('scanPrev').disabled=scanPageNumber<=1;$('scanNext').disabled=scanPageNumber>=scanDocument.numPages;
 }
+const scanDb=()=>new Promise((resolve,reject)=>{const req=indexedDB.open('lineLearnerSource',1);req.onupgradeneeded=()=>req.result.createObjectStore('files');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});
+async function saveScan(bytes,name){const db=await scanDb();await new Promise((resolve,reject)=>{const tx=db.transaction('files','readwrite');tx.objectStore('files').put({bytes,name},'original');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close()}
+async function getSavedScan(){const db=await scanDb();const value=await new Promise((resolve,reject)=>{const req=db.transaction('files').objectStore('files').get('original');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});db.close();return value}
+async function openScan(bytes,name){
+ scanDocument=await pdfjsLib.getDocument({data:new Uint8Array(bytes)}).promise;
+ scanPageNumber=1;$('scanViewer').hidden=false;
+ $('scanStatus').textContent='Original scan loaded · '+scanDocument.numPages+' pages. Saved on this device. The photographed pages are shown as-is; this does not alter your rehearsal text.';
+ await showScanPage();
+}
 $('scanFile').onchange=async e=>{
  const file=e.target.files?.[0];if(!file)return;
  $('scanStatus').textContent='Opening '+file.name+'…';
- try{
-  const bytes=await file.arrayBuffer();
-  scanDocument=await pdfjsLib.getDocument({data:new Uint8Array(bytes)}).promise;
-  scanPageNumber=1;$('scanViewer').hidden=false;
-  $('scanStatus').textContent='Original scan loaded · '+scanDocument.numPages+' pages. The photographed pages are shown as-is; this does not alter your rehearsal text.';
-  await showScanPage();
- }catch(err){console.error(err);$('scanStatus').textContent='Could not open this PDF. Please choose the scanned script PDF again.';$('scanViewer').hidden=true}
+ try{const bytes=await file.arrayBuffer();await openScan(bytes,file.name);await saveScan(bytes,file.name)}
+ catch(err){console.error(err);$('scanStatus').textContent='Could not open or save this PDF. Please choose the scanned script PDF again.';$('scanViewer').hidden=true}
+ e.target.value='';
 };
+getSavedScan().then(saved=>{if(saved?.bytes)openScan(saved.bytes,saved.name||'Saved scanned script').catch(err=>console.warn('Saved scan could not be reopened',err))}).catch(err=>console.warn('Saved scan storage unavailable',err));
 $('scanPrev').onclick=()=>{if(scanPageNumber>1){scanPageNumber--;showScanPage()}};
 $('scanNext').onclick=()=>{if(scanDocument&&scanPageNumber<scanDocument.numPages){scanPageNumber++;showScanPage()}};
 window.addEventListener('resize',()=>{if(scanDocument&&!$('scanViewer').hidden)showScanPage()});
