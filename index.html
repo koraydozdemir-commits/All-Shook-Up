@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Line Learner</title><link href="https://fonts.googleapis.com/css2?family=Limelight&family=Nunito:wght@400;800&display=swap" rel="stylesheet"><style>
+:root{--bg:#120b18;--card:#1f1429;--c2:#2c1d39;--fg:#fbf3ff;--m:#b3a2bf;--a:#ff4f93;--g:#ffc857;--ok:#4fd6a0;--fs:1.25rem}
+@media(prefers-color-scheme:light){:root{--bg:#fff6f0;--card:#fff;--c2:#f6e7ee;--fg:#27172e;--m:#75657d;--a:#c81e66;--g:#9a6400;--ok:#14774f}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 Nunito,system-ui,sans-serif;padding-bottom:84px}
+main,#player .wrap{max-width:620px;margin:auto;padding:14px}
+h1{font:2rem Limelight,serif;color:var(--a);margin:6px 0 12px;text-align:center}h2{font-size:1.1rem;margin:18px 0 8px}h2:first-child{margin-top:0}
+.card{background:var(--card);border-radius:18px;padding:14px;margin-bottom:12px}
+button,select,input[type=search],.file{font:inherit;color:var(--fg);background:var(--c2);border:0;border-radius:12px;padding:11px 14px;min-height:44px;cursor:pointer}
+.p{background:var(--a);color:#fff;font-weight:800}.ok{background:var(--ok);color:#08130e;font-weight:800}.wide{width:100%;margin-top:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}.row>.grow{flex:1}
+.chip.on{background:var(--g);color:var(--bg);font-weight:800}
+select,input[type=search]{width:100%}input[type=file]{display:none}
+.m,small{color:var(--m)}.bar{height:8px;background:var(--c2);border-radius:9px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--ok)}
+.item{display:block;width:100%;text-align:left;margin:6px 0}
+.big{font:2.4rem Limelight,serif;color:var(--g)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;color:var(--m);font-size:.85rem}nav button.on{color:var(--a);font-weight:800}
+#player{position:fixed;inset:0;background:var(--bg);overflow:auto;z-index:2}
+.who{font-weight:800;color:var(--a);font-size:.85rem}.line{font-size:var(--fs);white-space:pre-wrap;margin:4px 0}.mine{border:2px solid var(--a)}
+.script div.you{border-left:4px solid var(--a);padding-left:8px}.script div{margin:10px 0;white-space:pre-wrap}
+textarea{width:100%;min-height:140px;background:var(--c2);color:var(--fg);border:0;border-radius:12px;padding:10px;font:14px/1.4 ui-monospace,monospace}
+audio{width:100%;margin-top:8px}
+</style></head><body><main>
+<h1>Line Learner</h1>
+<div id="v-home"></div>
+<div id="v-practise" hidden></div>
+<div id="v-songs" hidden></div>
+<div id="v-script" hidden>
+ <div class="card"><input id="search" type="search" placeholder="Search the script"><div class="row"><select id="browse" aria-label="Scene"></select></div><div id="reader" class="script"></div></div>
+ <details class="card" id="setup"><summary>Add or edit script</summary>
+  <div class="row"><label class="file p">Upload script file<input id="doc" type="file" accept=".pdf,.txt,application/pdf,text/plain,image/*" multiple></label><label class="file">Take a photo<input id="cam" type="file" accept="image/*" capture="environment"></label><label class="file">Choose photos<input id="pick" type="file" accept="image/*" multiple></label></div>
+  <p><small>A typed PDF loads best. Photos are slow and need checking.</small></p>
+  <textarea id="text" placeholder="NAME: line"></textarea><button id="clear">Clear script</button></details>
+ <div id="status" class="card m" role="status" hidden></div>
+</div>
+</main>
+<div id="player" hidden><div class="wrap"></div></div>
+<nav></nav><script src="tesseract.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script><script>
+const $=i=>document.getElementById(i),T=$('text');
+try{T.value=localStorage.getItem('script')||''}catch(e){}
+const save=()=>{try{localStorage.setItem('script',T.value)}catch(e){}};
+let worker,queue=Promise.resolve(),pages=0;
+function loadEng(){return new Promise((ok,no)=>{if(window.ENG)return ok();const s=document.createElement('script');s.src='eng.js';s.onload=ok;s.onerror=no;document.head.append(s)})}
+async function getWorker(){if(worker)return worker;await loadEng();const data=Uint8Array.from(atob(ENG),c=>c.charCodeAt(0));
+ worker=await Tesseract.createWorker([{code:'eng',data}],1,{workerPath:new URL('ocr-worker.js',location.href).href,workerBlobURL:false,cacheMethod:'none'});return worker}
+async function shrink(f){const b=await createImageBitmap(f),k=Math.min(1,2200/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);return c}
+function add(files){for(const f of files)queue=queue.then(async()=>{const n=++pages;$('status').textContent='Reading photo '+n+'… (the first takes longest)';
+ try{const w=await getWorker(),r=await w.recognize(await shrink(f));T.value+=(T.value?'\n\n':'')+r.data.text.trim();save();parse();$('status').textContent='Photo '+n+' added. Check the text.'}
+ catch(e){console.error(e);$('status').textContent='Could not read photo '+n+'. Try again, or copy the text with your phone camera and paste it below.'}})}
+async function addDoc(files){for(const f of files){if(f.type.startsWith('image/')){add([f]);continue}
+ try{if(!/pdf$/i.test(f.name)&&f.type!=='application/pdf'){append(await f.text());continue}
+  const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
+  const all=[];for(let n=1;n<=pdf.numPages;n++)all.push((await(await pdf.getPage(n)).getTextContent()).items);
+  const neat=layout(all);if((neat.match(/^.+:$/gm)||[]).length>20){append(neat);$('status').textContent='Script added. Head to Home and pick your part.';continue}
+  for(let n=1;n<=pdf.numPages;n++){$('status').textContent='Reading page '+n+' of '+pdf.numPages+'…';const pg=await pdf.getPage(n),items=(await pg.getTextContent()).items;
+   let text=items.map(x=>x.str+(x.hasEOL?'\n':'')).join('').trim();
+   if(text.length<20){const v=pg.getViewport({scale:2}),c=document.createElement('canvas');c.width=v.width;c.height=v.height;await pg.render({canvasContext:c.getContext('2d'),viewport:v}).promise;text=(await(await getWorker()).recognize(c)).data.text.trim()}
+   append(text)}
+  $('status').textContent='File added. Check the text.'}catch(e){console.error(e);$('status').textContent='Could not read that file. Try photos or paste the text.'}}}
+function append(t){T.value+=(T.value?'\n\n':'')+t;save();parse()}
+$('doc').onchange=e=>{addDoc([...e.target.files]);e.target.value=''};
+for(const id of['cam','pick'])$(id).onchange=e=>{add([...e.target.files]);e.target.value=''};
+// Screenplay-layout PDFs: use each line's position to tell names, speech and stage directions apart
+function layout(pages){
+ const out=[];let started=false,who=null,buf=[],dual=null,paren=0;
+ const isCaps=t=>/[A-Z]/.test(t)&&t===t.toUpperCase();
+ const name=t=>{const n=t.replace(/\(.*?\)/g,'').trim();return n.length>0&&n.length<45&&(isCaps(n)||/^#\d/.test(n))&&!/[!?,.:;"“”…–—]$/.test(n)&&!/^(MORE|SCENE|ACT|END)\b/.test(n)?n:null};
+ const flush=(w,b)=>{const t=b.join('\n').replace(/\([^)]*\)/g,'').trim();if(!w||!t)return;let g=[],c=null;
+  const put=()=>{const s=g.join('\n').trim();if(s)out.push(w+':\n'+s,'');g=[]};
+  for(const l of t.split('\n')){if(!l.trim())continue;const k=isCaps(l);if(c!==null&&k!==c)put();c=k;g.push(l.trim())}put()};
+
+ const cs=pages.flat().filter(i=>i.str.trim()==='CHAD'&&i.transform[4]>225).map(i=>i.transform[4]+i.width/2).sort((a,b)=>a-b),centre=cs[cs.length>>1];
+ const centred=c=>!centre||Math.abs((c.x+c.end)/2-centre)<22;
+ const end=()=>{flush(who,buf);if(dual){flush(dual.who,dual.buf);dual=null}who=null;buf=[]};
+ for(const items of pages){
+  const rows=[];for(const i of items.filter(i=>i.str.trim()).sort((a,b)=>b.transform[5]-a.transform[5])){const y=i.transform[5],r=rows[rows.length-1];r&&r.y-y<4?r.it.push(i):rows.push({y,it:[i]})}
+  for(const r of rows){
+   const cells=[];for(const i of r.it.sort((a,b)=>a.transform[4]-b.transform[4])){const x=i.transform[4],c=cells[cells.length-1];if(c&&x-c.end<40){c.t+=(x-c.end>1.5?' ':'')+i.str;c.end=x+i.width}else cells.push({x,end:x+i.width,t:i.str})}
+   for(const c of cells)c.t=c.t.replace(/\s+/g,' ').trim();
+   const {x,t}=cells[0];if(!t)continue;
+   const head=t.match(/^(ACT (I+|ONE|TWO)|SCENE [0-9IVX]+)$/);
+   if(head){end();if(head[1].startsWith('SCENE'))started=true;if(started)out.push(head[1],'');paren=0;continue}
+   if(!started||/^(I+-\d+|MORE$)/.test(t)||x>=470)continue;
+   if(paren>0||t.startsWith('(')){paren+=(t.split('(').length-1)-(t.split(')').length-1);if(x>=150)continue;paren=0}
+   if(x>=150&&/^["“][^a-z]+["”]/.test(t)){end();out.push('SONG: '+t.replace(/["“”]/g,''),'');continue}
+   if(cells.length>1&&name(cells[0].t)&&name(cells[cells.length-1].t)&&cells[0].x>=150){const R=cells[cells.length-1];end();who=name(cells[0].t);dual={who:name(R.t),buf:[],split:(cells[0].x+R.x)/2};continue}
+   if(dual){if(x>=225&&cells.length===1&&centred(cells[0])&&name(t)){end();who=name(t);continue}
+    for(const c of cells)(c.x<dual.split-60?buf:dual.buf).push(c.t);continue}
+   if(x>=225&&centred(cells[0])&&name(t)){end();who=name(t);continue}
+   if(x>=225&&!isCaps(t))continue;
+   if(x>=150)continue;
+   if(who)buf.push(cells.map(c=>c.t).join(' '))
+  }
+ }
+ end();return out.join('\n')
+}
+let lines=[],fixes={};
+try{fixes=JSON.parse(localStorage.getItem('fixes'))||{}}catch(e){}
+const caps=t=>/[A-Z]/.test(t)&&t===t.toUpperCase();
+function parse(){lines=[];const neat=(T.value.match(/^[A-Z#][^a-z\n]*:$/gm)||[]).length>20;let scene='Start',act='',title='',cur=null,m;
+ for(let raw of T.value.split('\n')){const s=raw.trim();if(!s){cur=null;continue}
+  if(/^(ACT|SCENE)\b/i.test(s)&&s.length<50){if(/^ACT/i.test(s)){act=s;scene=s}else scene=(act?act+' · ':'')+s;title='';cur=null;continue}
+  if(m=s.match(/^(?:SONG|MUSICAL NUMBER)\s*[:.\-–]?\s*(.*)$/i)){title=m[1]||s;cur=null;continue}
+  m=s.match(/^([A-Z#][A-Z0-9#.'’&\/ -]{0,44}?)\s*:\s*(.*)$/);
+  if(!m&&!neat){m=s.match(/^([A-Z][A-Z'’& ]{1,25})\.?(?:\s*\([^)]*\))?()$/);if(m&&m[1].trim().split(/\s+/).length>3)m=null}
+  if(m){cur={who:m[1].trim(),parts:[m[2]],scene,title};lines.push(cur);continue}
+  if(cur)cur.parts.push(s)}
+ lines=lines.map(l=>{const say=l.parts.join('\n').replace(/\([^)]*\)/g,'').trim(),key=l.who+'|'+say,f=fixes[key]||{},song=f.song??caps(say.replace(/[^A-Za-z]/g,''));
+  return{who:l.who,scene:l.scene,title:l.title,key,song,say:f.say??(song?say:say.replace(/\n/g,' '))}}).filter(l=>l.say);
+ const n={};lines.forEach(l=>parts(l.who).forEach(p=>n[p]=(n[p]||0)+1));
+ const alias={};for(const a in n)if(n[a]<4&&a.length>4)alias[a]=Object.keys(n).find(b=>n[b]>20&&near(a,b));
+ lines.forEach(l=>l.cast=parts(l.who).map(p=>alias[p]||p));
+ lines.forEach((l,k)=>{l.i=k;l.act=/ACT (TWO|II|2)\b/i.test(l.scene)?'Act 2':'Act 1';l.sc=l.scene.replace(/^ACT [^·]+· /i,'').replace(/SCENE I$/,'SCENE 1').replace('SCENE','Scene')});
+ refresh()}
+const parts=w=>w.split(/\s+AND\s+|\s*[&,]\s*/).filter(Boolean);
+function near(a,b){const k=x=>[...x].sort().join('');if(k(a)===k(b))return true;const[s,l]=a.length<b.length?[a,b]:[b,a];if(l.length-s.length>1)return false;let i=0;while(i<s.length&&s[i]===l[i])i++;return s.slice(i+(s.length===l.length))===l.slice(i+1)}
+function fix(l,change){fixes[l.key]={...fixes[l.key],...change};Object.assign(l,change);try{localStorage.setItem('fixes',JSON.stringify(fixes))}catch(e){}}
+
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('ll_'+k));localStorage.setItem('ll_'+k,JSON.stringify(v))}catch(e){}return null};
+const cfg=Object.assign({me:'',act:'',scene:'',kind:'',mode:'hide',order:'script',voice:false,rate:1,auto:false,star:false,fs:1.25},store('cfg'));
+let marks=store('marks')||{},stars=store('stars')||{},view='home';
+function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+function btn(t,f,c){const b=el('button',t,c);b.type='button';b.onclick=f;return b}
+function box(cls,...kids){const d=el('div',null,cls);d.append(...kids.filter(Boolean));return d}
+function set(k,v){cfg[k]=v;store('cfg',cfg);document.documentElement.style.setProperty('--fs',cfg.fs+'rem');render()}
+const uniq=a=>[...new Set(a)];
+const cast=()=>uniq(lines.flatMap(l=>l.cast)).filter(x=>!/^(\d+|I|I CAN'T HELP|CAN'T HELP)$/.test(x)).sort();
+const mine=()=>lines.filter(l=>l.cast.includes(cfg.me));
+const songName=l=>l.title||'Song in '+l.sc;
+const known=a=>a.filter(l=>marks[l.key]===2).length;
+function progress(a){const p=a.length?Math.round(100*known(a)/a.length):0,b=box('bar',el('i'));b.firstChild.style.width=p+'%';return box('',b,el('small',known(a)+' of '+a.length+' learned'))}
+function go(v){view=v;for(const n of['home','practise','songs','script'])$('v-'+n).hidden=n!==v;render();scrollTo(0,0)}
+function nav(){document.querySelector('nav').replaceChildren(...[['home','🏠 Home'],['practise','🎭 Practise'],['songs','🎵 Songs'],['script','📖 Script']].map(([v,t])=>btn(t,()=>go(v),v===view?'on':'')))}
+function select(label,options,value,change){const s=el('select');s.setAttribute('aria-label',label);s.append(...options.map(([v,t])=>new Option(t,v)));s.value=value;s.onchange=()=>change(s.value);return box('row',el('small',label),s)}
+function chips(options,value,change){return box('row',...options.map(([v,t])=>btn(t,()=>change(v),'chip'+(v===value?' on':''))))}
+function who(){return select('Your character',[['','Choose your part'],...cast().map(c=>[c,c])],cfg.me,v=>set('me',v))}
+function empty(){return box('card',el('h2','Add your script to begin'),el('p','Upload it once and it stays saved on this device.'),btn('Add script',()=>{go('script');$('setup').open=true},'p wide'))}
+function home(){const V=$('v-home');V.replaceChildren();if(!lines.length)return V.append(empty());
+ V.append(box('card',who()));if(!cfg.me)return;const all=mine(),weak=all.filter(l=>marks[l.key]===1),saved=store('session');
+ const c=box('card',el('div',Math.round(100*known(all)/(all.length||1))+'%','big'),progress(all));
+ if(saved&&saved.keys.length>saved.i)c.append(btn('Continue where you left off',resume,'p wide'));
+ c.append(btn('Practise all my lines',()=>begin(all),saved?'wide':'p wide'));
+ if(weak.length)c.append(btn('Drill the '+weak.length+' I missed',()=>begin(weak),'wide'));V.append(c);
+ for(const act of uniq(all.map(l=>l.act))){V.append(el('h2',act));for(const sc of uniq(all.filter(l=>l.act===act).map(l=>l.sc))){const list=all.filter(l=>l.act===act&&l.sc===sc),b=btn('',()=>{cfg.act=act;cfg.scene=sc;cfg.kind='';cfg.star=false;set('me',cfg.me);go('practise')},'item');b.append(el('strong',sc),progress(list));V.append(b)}}}
+function pool(){return mine().filter(l=>(!cfg.act||l.act===cfg.act)&&(!cfg.scene||l.sc===cfg.scene)&&(!cfg.kind||l.song===(cfg.kind==='songs'))&&(!cfg.star||stars[l.key]))}
+function practise(){const V=$('v-practise');V.replaceChildren();if(!lines.length)return V.append(empty());
+ const scenes=uniq(lines.filter(l=>!cfg.act||l.act===cfg.act).map(l=>l.sc));if(!cfg.act||!scenes.includes(cfg.scene))cfg.scene='';
+ const n=pool().length;
+ V.append(box('card',who(),el('h2','Act'),chips([['','Both'],['Act 1','Act 1'],['Act 2','Act 2']],cfg.act,v=>{cfg.scene='';set('act',v)}),
+  cfg.act?select('Scene',[['','All scenes'],...scenes.map(s=>[s,s])],cfg.scene,v=>set('scene',v)):el('small','Pick an act to choose a scene.'),
+  el('h2','What'),chips([['','Everything'],['lines','Spoken'],['songs','Songs']],cfg.kind,v=>set('kind',v)),chips([[false,'All'],[true,'★ Starred']],cfg.star,v=>set('star',v)),
+  el('h2','How'),chips([['hide','Hidden'],['first','First letters'],['blank','Gaps'],['show','Read']],cfg.mode,v=>set('mode',v)),chips([['script','In order'],['shuffle','Shuffle']],cfg.order,v=>set('order',v))),
+  box('card',chips([[false,'Voice off'],[true,'Read cues aloud']],cfg.voice,v=>set('voice',v)),
+  select('Voice speed',[[0.8,'Slow'],[1,'Normal'],[1.25,'Fast']],cfg.rate,v=>set('rate',+v)),select('Text size',[[1.05,'Small'],[1.25,'Medium'],[1.55,'Large']],cfg.fs,v=>set('fs',+v))));
+ const b=btn(cfg.me?(n?'Start ('+n+')':'Nothing matches'):'Choose your part first',()=>begin(pool()),'p wide');b.disabled=!n;V.append(b)}
+let S=null;
+function begin(list){if(!list.length)return;list=[...list];if(cfg.order==='shuffle')for(let i=list.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[list[i],list[j]]=[list[j],list[i]]}S={list,i:0,missed:[]};play()}
+function resume(){const s=store('session'),list=s.keys.map(k=>lines[k]).filter(Boolean);S={list,i:s.i,missed:[]};play()}
+function quit(){hush();$('player').hidden=true;render()}
+function hush(){try{speechSynthesis.cancel()}catch(e){}}
+function say(t){hush();try{const u=new SpeechSynthesisUtterance(t.toLowerCase());u.rate=cfg.rate;speechSynthesis.speak(u)}catch(e){}}
+function mask(t){if(cfg.mode==='show')return t;if(cfg.mode==='first')return t.replace(/([A-Za-z])[A-Za-z'’]*/g,'$1');if(cfg.mode==='blank'){let n=0;return t.replace(/[A-Za-z'’]+/g,w=>n++%2?'_'.repeat(w.length):w)}return'• • •'}
+function step(n){S.i=Math.max(0,S.i+n);play()}
+function mark(v){const l=S.list[S.i];marks[l.key]=v;store('marks',marks);if(v===1)S.missed.push(l);step(1)}
+function play(){const P=$('player'),W=P.firstChild;P.hidden=false;W.replaceChildren();P.scrollTop=0;store('session',{keys:S.list.map(l=>l.i),i:S.i});
+ if(S.i>=S.list.length){hush();W.append(box('card',el('div','Curtain!','big'),el('p',(S.list.length-S.missed.length)+' of '+S.list.length+' without a miss'),S.missed.length?btn('Redo the '+S.missed.length+' missed',()=>begin(S.missed),'p wide'):null,btn('Go again',()=>begin(S.list),'wide'),btn('Done',quit,'wide')));return}
+ const l=S.list[S.i],cue=lines[l.i-1],bar=box('bar',el('i'));bar.firstChild.style.width=100*S.i/S.list.length+'%';
+ const star=btn(stars[l.key]?'★':'☆',()=>{stars[l.key]=!stars[l.key];store('stars',stars);star.textContent=stars[l.key]?'★':'☆'});star.setAttribute('aria-label','Star this line');
+ W.append(box('row',btn('✕ Exit',quit),el('span',(S.i+1)+' / '+S.list.length,'grow m'),star),bar,el('small',l.act+' · '+l.sc+(l.song?' · ♪ '+songName(l):'')));
+ if(cue&&cue.scene===l.scene)W.append(box('card',el('div',cue.who,'who'),el('div',cue.say,'line'),btn('🔊 Hear cue',()=>say(cue.say))));else W.append(box('card',el('small','Start of scene: you speak first.')));
+ const out=el('div',mask(l.say),'line');let shown=0;const words=l.say.split(/(?<=\s)/);
+ W.append(box('card mine',el('div',l.who+' (you)','who'),out,box('row',btn('Hint',()=>{shown++;out.textContent=words.slice(0,shown).join('')+(shown<words.length?'…':'')},'grow'),btn('Reveal',()=>out.textContent=l.say,'grow'))),
+  box('row',btn('✗ Missed',()=>mark(1),'grow'),btn('✓ Got it',()=>mark(2),'ok grow')),box('row',btn('‹ Back',()=>step(-1),'grow'),btn('Skip ›',()=>step(1),'grow')));
+ const edit=box('');W.append(box('row',btn('Suggest an edit',()=>{const a=el('textarea');a.value=l.say;edit.replaceChildren(a,btn('Save correction',()=>{if(a.value.trim()){move(l,{say:a.value.trim()});play()}},'p wide'))}),btn(l.song?'This is spoken':'This is a song',()=>{move(l,{song:!l.song});play()})),edit);
+ if(cfg.voice&&cue&&cue.scene===l.scene)say(cue.say)}
+function move(l,change){fix(l,change)}
+// backing tracks stay on this device
+const db=()=>new Promise((ok,no)=>{const r=indexedDB.open('linelearner',1);r.onupgradeneeded=()=>r.result.createObjectStore('tracks');r.onsuccess=()=>ok(r.result);r.onerror=no});
+async function track(name,file){const d=await db();return new Promise((ok,no)=>{const s=d.transaction('tracks',file?'readwrite':'readonly').objectStore('tracks'),r=file?s.put(file,name):s.get(name);r.onsuccess=()=>ok(r.result);r.onerror=no})}
+let openSong='';
+function songs(){const V=$('v-songs');V.replaceChildren();if(!lines.length)return V.append(empty());
+ const all=lines.filter(l=>l.song),names=uniq(all.map(songName));
+ V.append(box('card',who(),select('Song',[['','All songs'],...names.map(n=>[n,n])],openSong,v=>{openSong=v;render()})));
+ for(const n of openSong?[openSong]:names){const list=all.filter(l=>songName(l)===n),my=list.filter(l=>l.cast.includes(cfg.me));
+  if(!openSong){const b=btn('',()=>{openSong=n;render();scrollTo(0,0)},'item');b.append(el('strong','♪ '+n),el('br'),el('small',list[0].act+' · '+list[0].sc+(my.length?' · you sing '+my.length:'')));V.append(b);continue}
+  const player=box(''),input=el('input');input.type='file';input.accept='audio/*';const label=el('label','Add a backing track','file');label.append(input);
+  const load=f=>{if(!f)return;const a=el('audio');a.controls=true;a.src=URL.createObjectURL(f);player.replaceChildren(a,chips([[false,'Play once'],[true,'Loop']],false,()=>{}),select('Speed',[[0.75,'Slower'],[0.9,'A bit slower'],[1,'Normal']],1,v=>a.playbackRate=+v));
+   const[once,loop]=player.querySelectorAll('.chip');once.onclick=()=>{a.loop=false;once.classList.add('on');loop.classList.remove('on')};loop.onclick=()=>{a.loop=true;loop.classList.add('on');once.classList.remove('on')}};
+  input.onchange=()=>{const f=input.files[0];if(!f)return;load(f);track(n,f).catch(()=>player.append(el('small','This browser could not save the track.')))};
+  track(n).then(load).catch(()=>{});
+  const words=box('card script');for(const l of list){const d=box(l.cast.includes(cfg.me)?'you':'',el('span',l.who,'who'),el('div',l.say,'line'));words.append(d)}
+  const b=btn(my.length?'Practise my part':'No part for you here',()=>begin(my),'p wide');b.disabled=!my.length;
+  V.append(btn('‹ All songs',()=>{openSong='';render()}),el('h2','♪ '+n),box('card',label,player,b),words)}}
+function reader(){const sel=$('browse'),scenes=uniq(lines.map(l=>l.act+' · '+l.sc)),old=sel.value;sel.replaceChildren(...scenes.map(s=>new Option(s,s)));if(scenes.includes(old))sel.value=old;
+ const q=$('search').value.trim().toLowerCase(),R=$('reader');R.replaceChildren();sel.parentElement.hidden=!!q;
+ const list=lines.filter(l=>q?(l.who+' '+l.say).toLowerCase().includes(q):l.act+' · '+l.sc===sel.value).slice(0,300);
+ for(const l of list)R.append(box(l.cast.includes(cfg.me)?'you':'',el('span',l.who+(l.song?' ♪':''),'who'),el('div',l.say)));
+ if(!list.length)R.append(el('small',lines.length?'No matches.':'No script yet. Add it below.'))}
+function render(){nav();({home,practise,songs,script:reader})[view]()}
+function refresh(){if(document.querySelector('nav').children.length)render()}
+$('search').oninput=reader;$('browse').onchange=reader;
+$('text').oninput=()=>{save();parse()};
+let sure=false;$('clear').onclick=e=>{if(!sure){sure=true;e.target.textContent='Tap again to clear';setTimeout(()=>{sure=false;e.target.textContent='Clear script'},3000);return}T.value='';pages=0;fixes={};try{localStorage.removeItem('fixes')}catch(e){}store('session',null);save();parse();$('status').hidden=true};
+new MutationObserver(()=>$('status').hidden=!$('status').textContent).observe($('status'),{childList:true,characterData:true,subtree:true});
+document.documentElement.style.setProperty('--fs',cfg.fs+'rem');
+parse();go('home');
+</script></body></html>
