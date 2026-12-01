@@ -138,7 +138,7 @@ function nav(){document.querySelector('nav').replaceChildren(...[['home','🏠 H
 function select(label,options,value,change){const s=el('select');s.setAttribute('aria-label',label);s.append(...options.map(([v,t])=>new Option(t,v)));s.value=value;s.onchange=()=>change(s.value);return box('row',el('small',label),s)}
 function chips(options,value,change){return box('row',...options.map(([v,t])=>btn(t,()=>change(v),'chip'+(v===value?' on':''))))}
 function who(){return select('Your character',[['','Choose your part'],...cast().map(c=>[c,c])],cfg.me,v=>set('me',v))}
-function empty(){return box('card',el('h2','Add your script to begin'),el('p','Upload it once and it stays saved on this device.'),btn('Add script',()=>{go('script');$('setup').open=true},'p wide'))}
+function empty(){return box('card',el('h2','Welcome to All Shook Up'),el('p','Your cast and soundtrack are built in. Choose your character below; the formatted rehearsal script is still awaiting its transcript file.'),who(),btn('Open soundtrack',()=>go('songs'),'p wide'),btn('View script status',()=>go('script'),'wide'))}
 function home(){const V=$('v-home');V.replaceChildren();if(!lines.length)return V.append(empty());
  V.append(box('card',who()));if(!cfg.me)return;const all=mine(),weak=all.filter(l=>marks[l.key]===1),saved=store('session');
  const c=box('card',el('div',Math.round(100*known(all)/(all.length||1))+'%','big'),progress(all));
@@ -222,5 +222,7 @@ $('text').oninput=()=>{save();parse()};
 let sure=false;$('clear').onclick=e=>{if(!sure){sure=true;e.target.textContent='Tap again to clear';setTimeout(()=>{sure=false;e.target.textContent='Clear script'},3000);return}T.value='';pages=0;fixes={};try{localStorage.removeItem('fixes')}catch(e){}store('session',null);save();parse();$('status').hidden=true};
 new MutationObserver(()=>$('status').hidden=!$('status').textContent).observe($('status'),{childList:true,characterData:true,subtree:true});
 document.documentElement.style.setProperty('--fs',cfg.fs+'rem');
-parse();go('home');
+parse();
+(async()=>{try{const r=await fetch('content/script/script.txt',{cache:'no-store'});if(r.ok){const t=await r.text();if(t.trim()){T.value=t;save();parse();}}}catch(e){console.warn('Built-in script not available yet',e)}})();
+go('home');
 </script></body></html>
