@@ -139,7 +139,7 @@ function btn(t,f,c){const b=el('button',t,c);b.type='button';b.onclick=f;return 
 function box(cls,...kids){const d=el('div',null,cls);d.append(...kids.filter(Boolean));return d}
 function set(k,v){cfg[k]=v;store('cfg',cfg);document.documentElement.style.setProperty('--fs',cfg.fs+'rem');render()}
 const uniq=a=>[...new Set(a)];
-const cast=()=>uniq(lines.flatMap(l=>l.cast)).filter(x=>!/^(\d+|I|I CAN'T HELP|CAN'T HELP)$/.test(x)).sort();
+const cast=()=>BUILTIN_CAST.slice();
 const mine=()=>lines.filter(l=>l.cast.includes(cfg.me));
 const songName=l=>l.title||'Song in '+l.sc;
 const known=a=>a.filter(l=>marks[l.key]===2).length;
