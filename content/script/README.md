@@ -1,14 +1,21 @@
-# All Shook Up — script content
+# All Shook Up — Line Learner script
 
-This folder is the repository home for the authorised *All Shook Up* script-learning content.
+The app automatically loads `content/script/script.txt` when it starts. It is formatted as speaker-labelled dialogue with Act, Scene and song markers, so the Script reader, character filters and line-practice screens can work without a manual upload.
 
-The original 139-page scanned PDF should be imported through the app's Script screen for full page-by-page OCR. The app's own PDF/OCR flow is the supported route for loading the script into a learner's device.
+## Source and transcription quality
 
-## Structure
+- The source was a 139-page scanned script.
+- The available OCR pass was processed into 426 speaker-labelled turns across both acts.
+- The app includes the supplied 11-character cast. There is no default character.
+- Chad's "Ed" disguise dialogue is assigned to Chad for practice.
+- Lines spoken by "ALL" are assigned to every cast member.
+- Song markers connect recognised musical sections to the soundtrack where a matching track exists.
 
-- `cast.json` — supplied cast; no default character is selected.
-- `song-index.md` — provisional OCR-derived musical-number checklist.
-- `scene-index.md` — provisional OCR-derived scene/page checklist.
-- `act-1/` and `act-2/` — destinations for proofread scene content.
+**Important:** this is a best-effort OCR transcription, not a proofread or authoritative script. OCR has misread some words, names, punctuation and stage directions, and some multi-speaker passages were merged by the scan/OCR layout. Source page references are retained in `script-structured.json` in the working content pack. Check questionable lines against the licensed source before rehearsal.
 
-**OCR note:** the indexes are working drafts, not a proofread transcription. Confirm titles, scene numbers, character names, lyrics, stage directions, optional/cut passages and page order against the authorised source script before treating them as definitive.
+## Files
+
+- `script.txt` — app-ready, speaker-labelled OCR draft (loaded automatically).
+- `cast.json` — supplied cast; `defaultCharacter` is null.
+- `scene-index.md` — provisional scene/page map.
+- `song-index.md` — provisional musical-number index.
