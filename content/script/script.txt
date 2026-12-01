@@ -56,8 +56,14 @@ WOMEN: HEARTBREAK HOTEL GETS ¢
 
 SCENE 3
 
-CHAD: [SONG CUE: Roustabout — optional]
-
+SONG: Roustabout
+CHAD: I'm just a roustabout.
+CHAD: Shiftin' from town to town.
+CHAD: No job can hold me down.
+CHAD: I'm just a knock-around guy-uy-uy!
+CHAD: There's a lotta space beneath that sky.
+CHAD: Till I find my place, there's no doubt.
+CHAD: I'll be a rovin' roustabout.
 END SONG
 
 CHAD: Hi, folks. So, where am I?
@@ -86,8 +92,11 @@ NATALIE: What're you shoutin' 'bout, Lorraine? I was under a Chevy...
 
 CHAD: Hi there, I'm Chad, and I need you.
 
-NATALIE: [SONG CUE: One Night with You — optional]
-
+SONG: One Night with You
+NATALIE: One night with you!
+NATALIE: Is what I'm now praying for!
+NATALIE: The things that we two could plan
+NATALIE: Would make my dreams come true!
 END SONG
 
 CHAD: You see, my bike's makin' this jiggily-wiggily sound.
@@ -96,8 +105,11 @@ NATALIE: Oh, there's not a motorcycle I can't fix!
 
 CHAD: Well, how can I thank ya?
 
-NATALIE: [SONG CUE: One Night with You continues — optional]
-
+SONG: One Night with You (continues)
+NATALIE: Just call my name
+NATALIE: And I'll be right by your side.
+NATALIE: I want your sweet helping hand.
+NATALIE: My love's too strong to hide —
 END SONG
 
 CHAD: Oh, you don't have to thank me. Hey, you're wearin' blue suede shoes!
@@ -112,22 +124,124 @@ DENNIS: Not really. And girls like you don't fall for guys like him.
 
 NATALIE: You're right —
 
-CHAD: [SONG CUE: C'mon Everybody — optional]
+SONG: One Night with You (reprise)
+NATALIE: Always lived a very quiet life.
+NATALIE: I ain't never did no wrong.
+NATALIE: Now I know that life without you
+NATALIE: Has been too lonely too long!
+NATALIE: One night with you
+NATALIE: Is what I'm now praying for!
+NATALIE: The things that we two could plan
+NATALIE: Would make my dreams come true!
+END SONG
 
+CHAD: Hold on! Is that a juke on your porch? Mind if I turn it on?
+
+SYLVIA: Roustabout, that old thing hasn't worked in years.
+
+CHAD: A jukebox not workin'? Folks, I've seen this before — broken-down jukes, broken-down people. (Looks at Sylvia.) Unhappy women. Looks like I got here just in time.
+
+DENNIS: Just in time for what?
+
+CHAD: Time to make you people live a little. Ain't like there's a law against it!
+
+NATALIE: Actually, in this town there is.
+
+JIM: Our mayor, she recently passed the Mamie Eisenhower Decency Act.
+
+CHAD: The what?
+
+JIM: No public necking —
+
+SYLVIA: No tight pants —
+
+LORRAINE: No loud music!
+
+CHAD: Well, I'm gonna have to do something about this.
+
+NATALIE: Oh, Chad, you're the greatest!
+
+DENNIS: That's it! Hey, Mr. Roustabout, I got a bone to pick with you! I think you're full of bunk! That's right! Bunk. Mister song in your soul? Ha! Face it. You're nothing but a big, good-lookin' juvenile delinquent! You're going to kill me now, aren't you?
+
+CHAD: No, I'm just happy you're showin' signs of life. Now listen up everybody! You see the spirit in this funny-lookin' little man? Well, you all gotta get that same spirit! No public necking? Then what's the point of living?
+
+FEMALE TOWNSPERSON: I like to neck!
+
+SONG: C'mon Everybody
+CHAD: C'mon, everybody!
 END SONG
 
 NATALIE: Sorry.
 
 CHAD: I said:
 
-CHAD: [SONG CUE: C'mon Everybody resumes — optional]
-
+SONG: C'mon Everybody (continues)
+CHAD: C'mon, everybody!
 END SONG
 
 DENNIS: Sorry.
 
-CHAD: [SONG CUE: C'mon Everybody continues — optional]
-
+SONG: C'mon Everybody (continues)
+CHAD: I said:
+CHAD: C'mon, everybody and snap your fingers now!
+CHAD: C'mon, everybody and clap your hands real loud!
+CHAD: C'mon, everybody, take a real deep breath and repeat after me — love-a my baby!
+ALL: Love-a my baby!
+CHAD: I love-a my baby!
+ALL: Love-a my baby!
+CHAD: Hey! Hey! Hey! And my baby loves me!
+ALL: My baby loves me!
+CHAD: C'mon, everybody, and whistle a tune right now!
+CHAD: C'mon, everybody, and stomp your feet real loud!
+CHAD: C'mon, everybody, take a real deep breath and repeat after me — love-a my baby!
+ALL: Love-a my baby!
+CHAD: I love-a my baby!
+ALL: Love-a my baby!
+CHAD: Hey! Hey! Hey! And my baby loves me!
+ALL: My baby loves me!
+CHAD: Well, there ain't nothin' wrong with the long-haired music like Brahms, Beethoven and Bach!
+CHAD: But I was raised with a guitar in my hand
+CHAD: And I was born to rock!
+CHAD: Well, c'mon, everybody, and turn your head to the left!
+CHAD: C'mon, everybody, and turn your head to the right!
+CHAD: C'mon, everybody, take a real deep breath and repeat after me — I love-a my baby!
+ALL: Love-a my baby!
+CHAD: I love-a my baby!
+ALL: Love-a my baby!
+CHAD: Hey! Hey! Hey! And my baby loves me!
+ALL: Yeah! (Repeated four times.)
+DENNIS AND NATALIE: Well, there ain't nothin' wrong with the long-haired music like Brahms, Beethoven and Bach! But he was raised with a guitar in his hand.
+CHAD: And I was born to rock!
+ALL: Yeah!
+CHAD: I love-a my baby!
+ALL: Love-a my baby!
+CHAD: I love-a my baby!
+ALL: Love-a my baby!
+CHAD: Hey! Hey!
+ALL: Hey!
+CHAD: And my baby loves me!
+ALL: Hey!
+CHAD: Hey!
+ALL: Hey!
+CHAD: Hey!
+ALL: Hey!
+CHAD: And my baby loves me!
+ALL: Yeah!
+CHAD: Hey!
+ALL: Hey!
+CHAD: Hey! Hey!
+ALL: Hey!
+CHAD: And my baby loves me!
+ALL: Love-a my baby!
+CHAD: My baby loves me!
+ALL: Love-a my baby!
+CHAD: Hey!
+ALL: Hey!
+CHAD: Hey!
+ALL: Hey!
+CHAD: Hey!
+ALL: And my baby loves me!
+ALL: Oh yeah! Oh yeah! Oh yeah!
 END SONG
 
 MATILDA: Hey! Hey! Hey!
