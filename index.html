@@ -80,7 +80,7 @@ function layout(pages){
  const out=[];let started=false,who=null,buf=[],dual=null,paren=0;
  const isCaps=t=>/[A-Z]/.test(t)&&t===t.toUpperCase();
  const name=t=>{const n=t.replace(/\(.*?\)/g,'').trim();return n.length>0&&n.length<45&&(isCaps(n)||/^#\d/.test(n))&&!/[!?,.:;"“”…–—]$/.test(n)&&!/^(MORE|SCENE|ACT|END)\b/.test(n)?n:null};
- const flush=(w,b)=>{const t=b.join('\n').replace(/\([^)]*\)/g,'').trim();if(!w||!t)return;let g=[],c=null;
+ const flush=(w,b)=>{const t=b.join('\n').replace(/\([^)]*\)|\[[^\]]*\]/g,'').trim();if(!w||!t)return;let g=[],c=null;
   const put=()=>{const s=g.join('\n').trim();if(s)out.push(w+':\n'+s,'');g=[]};
   for(const l of t.split('\n')){if(!l.trim())continue;const k=isCaps(l);if(c!==null&&k!==c)put();c=k;g.push(l.trim())}put()};
 
