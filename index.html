@@ -139,13 +139,19 @@ function select(label,options,value,change){const s=el('select');s.setAttribute(
 function chips(options,value,change){return box('row',...options.map(([v,t])=>btn(t,()=>change(v),'chip'+(v===value?' on':''))))}
 function who(){return select('Your character',[['','Choose your part'],...cast().map(c=>[c,c])],cfg.me,v=>set('me',v))}
 function empty(){return box('card',el('h2','Welcome to All Shook Up'),el('p','Your cast and soundtrack are built in. Choose your character below; the formatted rehearsal script is still awaiting its transcript file.'),who(),btn('Open soundtrack',()=>go('songs'),'p wide'),btn('View script status',()=>go('script'),'wide'))}
+function sceneKey(act,sc){return cfg.me+'|'+act+'|'+sc}
+function sceneStatus(){return store('sceneStatus')||{}}
+function chooseScene(act,sc,list){cfg.act=act;cfg.scene=sc;cfg.star=false;const songLines=list.filter(l=>l.song);cfg.kind=songLines.length?(confirm('This scene includes '+songLines.length+' song section(s). Would you like to include the songs in this rehearsal?\n\nChoose Cancel to practise spoken dialogue only.')?'':'lines'): 'lines';store('cfg',cfg);go('practise')}
 function home(){const V=$('v-home');V.replaceChildren();if(!lines.length)return V.append(empty());
- V.append(box('card',who()));if(!cfg.me)return;const all=mine(),weak=all.filter(l=>marks[l.key]===1),saved=store('session');
- const c=box('card',el('div',Math.round(100*known(all)/(all.length||1))+'%','big'),progress(all));
+ V.append(box('card',who()));if(!cfg.me)return;const all=mine(),weak=all.filter(l=>marks[l.key]===1),saved=store('session'),status=sceneStatus();
+ const c=box('card',el('h2','Your rehearsal progress'),el('div',Math.round(100*known(all)/(all.length||1))+'%','big'),progress(all));
  if(saved&&saved.keys.length>saved.i)c.append(btn('Continue where you left off',resume,'p wide'));
- c.append(btn('Practise all my lines',()=>begin(all),saved?'wide':'p wide'));
- if(weak.length)c.append(btn('Drill the '+weak.length+' I missed',()=>begin(weak),'wide'));V.append(c);
- for(const act of uniq(all.map(l=>l.act))){V.append(el('h2',act));for(const sc of uniq(all.filter(l=>l.act===act).map(l=>l.sc))){const list=all.filter(l=>l.act===act&&l.sc===sc),b=btn('',()=>{cfg.act=act;cfg.scene=sc;cfg.kind='';cfg.star=false;set('me',cfg.me);go('practise')},'item');b.append(el('strong',sc),progress(list));V.append(b)}}}
+ if(weak.length)c.append(btn('Drill the '+weak.length+' lines you missed',()=>begin(weak),'wide'));V.append(c);
+ for(const act of uniq(all.map(l=>l.act))){V.append(el('h2',act));for(const sc of uniq(all.filter(l=>l.act===act).map(l=>l.sc))){const list=all.filter(l=>l.act===act&&l.sc===sc),key=sceneKey(act,sc),done=!!status[key],songs=list.filter(l=>l.song).length;
+  const card=box('card',el('div',sc,'who'),el('small',list.length+' of your lines · '+(songs?songs+' song sections available':'spoken dialogue')),progress(list),
+   btn('Rehearse this scene',()=>chooseScene(act,sc,list),'p wide'),
+   btn(done?'✓ Memorised':'○ Not memorised',()=>{const next=sceneStatus();next[key]=!next[key];store('sceneStatus',next);home()},done?'ok wide':'wide'));
+  V.append(card)}}}
 function pool(){return mine().filter(l=>(!cfg.act||l.act===cfg.act)&&(!cfg.scene||l.sc===cfg.scene)&&(!cfg.kind||l.song===(cfg.kind==='songs'))&&(!cfg.star||stars[l.key]))}
 function practise(){const V=$('v-practise');V.replaceChildren();if(!lines.length)return V.append(empty());
  const scenes=uniq(lines.filter(l=>!cfg.act||l.act===cfg.act).map(l=>l.sc));if(!cfg.act||!scenes.includes(cfg.scene))cfg.scene='';
