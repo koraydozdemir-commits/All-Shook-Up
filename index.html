@@ -211,7 +211,7 @@ function songs(){
 }
 
 function reader(){const sel=$('browse'),scenes=uniq(lines.map(l=>l.act+' · '+l.sc)),old=sel.value;sel.replaceChildren(...scenes.map(s=>new Option(s,s)));if(scenes.includes(old))sel.value=old;
- const q=$('search').value.trim().toLowerCase(),R=$('reader');R.replaceChildren();sel.parentElement.hidden=!!q;
+ const q=$('search').value.trim().toLowerCase(),R=$('reader');R.replaceChildren();R.append(el('small','OCR draft: a few words and speaker breaks may need checking against the source script.','m'));sel.parentElement.hidden=!!q;
  const list=lines.filter(l=>q?(l.who+' '+l.say).toLowerCase().includes(q):l.act+' · '+l.sc===sel.value).slice(0,300);
  for(const l of list)R.append(box(l.cast.includes(cfg.me)?'you':'',el('span',l.who+(l.song?' ♪':''),'who'),el('div',l.say)));
  if(!list.length)R.append(el('small',lines.length?'No matches.':'No script yet. Add it below.'))}
