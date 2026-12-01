@@ -109,7 +109,7 @@ function parse(){lines=[];const neat=(T.value.match(/^[A-Z#][^a-z\n]*:$/gm)||[])
   if(!m&&!neat){m=s.match(/^([A-Z][A-Z'’& ]{1,25})\.?(?:\s*\([^)]*\))?()$/);if(m&&m[1].trim().split(/\s+/).length>3)m=null}
   if(m){cur={who:m[1].trim(),parts:[m[2]],scene,title};lines.push(cur);continue}
   if(cur)cur.parts.push(s)}
- lines=lines.map(l=>{const say=l.parts.join('\n').replace(/\([^)]*\)/g,'').trim(),key=l.who+'|'+say,f=fixes[key]||{},song=f.song??caps(say.replace(/[^A-Za-z]/g,''));
+ lines=lines.map(l=>{const say=l.parts.join('\n').replace(/\([^)]*\)/g,'').trim(),key=l.who+'|'+say,f=fixes[key]||{},song=f.song??!!title;
   return{who:l.who,scene:l.scene,title:l.title,key,song,say:f.say??(song?say:say.replace(/\n/g,' '))}}).filter(l=>l.say);
  const n={};lines.forEach(l=>parts(l.who).forEach(p=>n[p]=(n[p]||0)+1));
  const alias={};for(const a in n)if(n[a]<4&&a.length>4)alias[a]=Object.keys(n).find(b=>n[b]>20&&near(a,b));
