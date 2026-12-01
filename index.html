@@ -21,12 +21,23 @@ nav button{flex:1;background:none;color:var(--m);font-size:.85rem}nav button.on{
 .script div.you{border-left:4px solid var(--a);padding-left:8px}.script div{margin:10px 0;white-space:pre-wrap}
 textarea{width:100%;min-height:140px;background:var(--c2);color:var(--fg);border:0;border-radius:12px;padding:10px;font:14px/1.4 ui-monospace,monospace}
 audio{width:100%;margin-top:8px}
+#scanCanvas{width:100%;height:auto}#scanStatus{font-size:.9rem;margin-top:8px}
 </style></head><body><main>
 <h1>Line Learner</h1>
 <div id="v-home"></div>
 <div id="v-practise" hidden></div>
 <div id="v-songs" hidden></div>
 <div id="v-script" hidden>
+ <section class="card" id="scanCard">
+  <h2>Original scanned script</h2>
+  <p><small>Read the photographed pages directly, with pinch zoom on mobile. Select the 139-page PDF once from your Files app.</small></p>
+  <label class="file p">Open scanned script PDF<input id="scanFile" type="file" accept="application/pdf,.pdf"></label>
+  <div id="scanStatus" class="m" role="status" aria-live="polite"></div>
+  <div id="scanViewer" hidden>
+   <div class="row"><button id="scanPrev" type="button">Previous</button><span id="scanPageLabel" class="grow" style="text-align:center"></span><button id="scanNext" type="button">Next</button></div>
+   <div id="scanCanvasWrap" style="overflow:auto;max-height:72vh;background:#eee;border-radius:12px;text-align:center;touch-action:pan-x pan-y pinch-zoom"><canvas id="scanCanvas" style="display:block;max-width:100%;height:auto;margin:auto"></canvas></div>
+  </div>
+ </section>
  <div class="card"><input id="search" type="search" placeholder="Search the script"><div class="row"><select id="browse" aria-label="Scene"></select></div><div id="reader" class="script"></div></div>
  <details class="card" id="setup"><summary>Add or edit script</summary>
   <div class="row"><label class="file p">Upload script file<input id="doc" type="file" accept=".pdf,.txt,application/pdf,text/plain,image/*" multiple></label><label class="file">Take a photo<input id="cam" type="file" accept="image/*" capture="environment"></label><label class="file">Choose photos<input id="pick" type="file" accept="image/*" multiple></label></div>
@@ -223,6 +234,37 @@ function reader(){const sel=$('browse'),scenes=uniq(lines.map(l=>l.act+' · '+l.
  if(!list.length)R.append(el('small',lines.length?'No matches.':'No script yet. Add it below.'))}
 function render(){nav();({home,practise,songs,script:reader})[view]()}
 function refresh(){if(document.querySelector('nav').children.length)render()}
+// Original scan viewer: keeps the source pages intact instead of trying to OCR them.
+let scanDocument=null,scanPageNumber=1,scanRenderTask=null;
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+async function showScanPage(){
+ if(!scanDocument)return;
+ if(scanRenderTask){try{scanRenderTask.cancel()}catch(e){}}
+ const page=await scanDocument.getPage(scanPageNumber),wrap=$('scanCanvasWrap'),canvas=$('scanCanvas');
+ const base=page.getViewport({scale:1}),scale=Math.min(2.2,Math.max(.5,(wrap.clientWidth||innerWidth-32)/base.width));
+ const viewport=page.getViewport({scale}),ratio=Math.min(devicePixelRatio||1,2);
+ canvas.width=Math.floor(viewport.width*ratio);canvas.height=Math.floor(viewport.height*ratio);
+ canvas.style.width=viewport.width+'px';canvas.style.maxWidth='100%';canvas.style.height='auto';
+ const ctx=canvas.getContext('2d');ctx.setTransform(ratio,0,0,ratio,0,0);
+ scanRenderTask=page.render({canvasContext:ctx,viewport});
+ try{await scanRenderTask.promise}catch(e){if(e.name!=='RenderingCancelledException')throw e}
+ $('scanPageLabel').textContent='Page '+scanPageNumber+' of '+scanDocument.numPages;
+ $('scanPrev').disabled=scanPageNumber<=1;$('scanNext').disabled=scanPageNumber>=scanDocument.numPages;
+}
+$('scanFile').onchange=async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ $('scanStatus').textContent='Opening '+file.name+'…';
+ try{
+  const bytes=await file.arrayBuffer();
+  scanDocument=await pdfjsLib.getDocument({data:new Uint8Array(bytes)}).promise;
+  scanPageNumber=1;$('scanViewer').hidden=false;
+  $('scanStatus').textContent='Original scan loaded · '+scanDocument.numPages+' pages. The photographed pages are shown as-is; this does not alter your rehearsal text.';
+  await showScanPage();
+ }catch(err){console.error(err);$('scanStatus').textContent='Could not open this PDF. Please choose the scanned script PDF again.';$('scanViewer').hidden=true}
+};
+$('scanPrev').onclick=()=>{if(scanPageNumber>1){scanPageNumber--;showScanPage()}};
+$('scanNext').onclick=()=>{if(scanDocument&&scanPageNumber<scanDocument.numPages){scanPageNumber++;showScanPage()}};
+window.addEventListener('resize',()=>{if(scanDocument&&!$('scanViewer').hidden)showScanPage()});
 $('search').oninput=reader;$('browse').onchange=reader;
 $('text').oninput=()=>{save();parse()};
 let sure=false;$('clear').onclick=e=>{if(!sure){sure=true;e.target.textContent='Tap again to clear';setTimeout(()=>{sure=false;e.target.textContent='Clear script'},3000);return}T.value='';pages=0;fixes={};try{localStorage.removeItem('fixes')}catch(e){}store('session',null);save();parse();$('status').hidden=true};
