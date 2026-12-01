@@ -203,7 +203,7 @@ function songs(){
  const loop=el('input');loop.type='checkbox';loop.onchange=()=>player.loop=loop.checked;
  const loopRow=box('row',loop,el('label','Loop track'));
  V.append(back,el('h2','♪ '+chosen.title),box('card',player,speed,loopRow));
- const matches=lines.filter(l=>l.song&&songName(l).toLowerCase().includes(chosen.title.toLowerCase()));
+ const matches=lines.filter(l=>l.song&&(songName(l).toLowerCase().includes(chosen.title.toLowerCase())||chosen.title.toLowerCase().includes(songName(l).toLowerCase())));
  if(matches.length){
   const words=box('card','script');for(const l of matches)words.append(box(l.cast.includes(cfg.me)?'you':'',el('span',l.who,'who'),el('div',l.say,'line')));
   V.append(words);
